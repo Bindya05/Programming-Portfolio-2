@@ -12,5 +12,22 @@ public class Film {
         this.genre = genre;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public int getLength() {
+        return length
+    }
+
+    public double getBoxOfficeEarnings() {
+        return boxOfficeEarnings;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+
 
 }
