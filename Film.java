@@ -17,7 +17,7 @@ public class Film {
     }
 
     public int getLength() {
-        return length
+        return length;
     }
 
     public double getBoxOfficeEarnings() {
