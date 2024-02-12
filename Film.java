@@ -4,12 +4,15 @@ public class Film {
     private double boxOfficeEarnings;
     private String genre;
 
+    private int yearReleased;
+
     // Constructor
-    public Film(String title, int length, double boxOfficeEarnings, String genre) {
+    public Film(String title, int length, double boxOfficeEarnings, String genre, int yearReleased) {
         this.title = title;
         this.length = length;
         this.boxOfficeEarnings = boxOfficeEarnings;
         this.genre = genre;
+        this.yearReleased = yearReleased;
     }
 
     public String getTitle() {
@@ -28,6 +31,10 @@ public class Film {
         return genre;
     }
 
+    public int getYearReleased() {
+        return yearReleased;
+    }
+
     public void setTitle(String title) {
         this.title = title;
     }
@@ -44,6 +51,10 @@ public class Film {
         this.genre = genre;
     }
 
+    public void setYearReleased(int yearReleased) {
+        this.yearReleased = yearReleased;
+    }
+
     @Override
     public String toString() {
         return "Film{" +
@@ -51,6 +62,7 @@ public class Film {
                 ", length=" + length +
                 ", boxOfficeEarnings=" + boxOfficeEarnings +
                 ", genre='" + genre + '\'' +
+                ", yearReleased=" + yearReleased +
                 '}';
     }
 }
