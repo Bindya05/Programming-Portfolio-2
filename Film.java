@@ -28,6 +28,21 @@ public class Film {
         return genre;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setLength(int length) {
+        this.length = length;
+    }
+
+    public void setBoxOfficeEarnings(double boxOfficeEarnings) {
+        this.boxOfficeEarnings = boxOfficeEarnings;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
 
 
 }
