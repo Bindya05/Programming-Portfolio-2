@@ -44,5 +44,13 @@ public class Film {
         this.genre = genre;
     }
 
-
+    @Override
+    public String toString() {
+        return "Film{" +
+                "title='" + title + '\'' +
+                ", length=" + length +
+                ", boxOfficeEarnings=" + boxOfficeEarnings +
+                ", genre='" + genre + '\'' +
+                '}';
+    }
 }
