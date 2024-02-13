@@ -3,8 +3,8 @@ public class Film {
     private int length;
     private double boxOfficeEarnings;
     private String genre;
-
     private int yearReleased;
+
 
     // Constructor
     public Film(String title, int length, double boxOfficeEarnings, String genre, int yearReleased) {
