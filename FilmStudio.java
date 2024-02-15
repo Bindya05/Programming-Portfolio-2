@@ -19,6 +19,19 @@ public class FilmStudio  {
        films.add(film);
    }
 
+    public Film getLongestFilm() {
+       Film longestFilm = null;
+       int maxLength = 0;
+       for (Film film : films) {
+           if (film.getLength() > maxLength) {
+               maxLength = film.getLength();
+               longestFilm = film;
+           }
+       }
+       return longestFilm;
+    }
 
+
+    
 
 }
