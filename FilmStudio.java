@@ -31,7 +31,23 @@ public class FilmStudio  {
        return longestFilm;
     }
 
+    public String averageEarningsByYear(int yearReleased) {
+       int count = 0;
+       double total = 0;
+       for (Film film : films) {
+           if (film.getYearReleased() == yearReleased) {
+               total += film.getBoxOfficeEarnings();
+               count++;
+           }
+       }
+       if (count == 0) {
+           return "There were no films produced this year, so earnings is 0";
+       } else {
+           total = total /count;
+           return "The total average box office earnings for the year "+ yearReleased + "is £"+ total;
 
+       }
+    }
     
 
 }
