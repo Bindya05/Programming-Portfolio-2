@@ -58,4 +58,21 @@ public class FilmStudio  {
        }
        return tempList;
     }
+
+    public List<Film> getFilms() {
+        return films;
+    }
+
+    public void setStudioName(String studioName) {
+        this.studioName = studioName;
+    }
+
+
+    @Override
+    public String toString() {
+        return "FilmStudio{" +
+                "studioName='" + studioName + '\'' +
+                ", films=" + films +
+                '}';
+    }
 }
