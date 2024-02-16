@@ -49,5 +49,13 @@ public class FilmStudio  {
        }
     }
     
-
+    public List<Film> EarningLess(double amount) {
+       List<Film> tempList = new ArrayList<>();
+       for (Film film : films) {
+           if (film.getBoxOfficeEarnings() < amount) {
+               tempList.add(film);
+           }
+       }
+       return tempList;
+    }
 }
