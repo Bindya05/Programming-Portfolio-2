@@ -1,25 +1,39 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a film studio that produces films
+ */
 public class FilmStudio  {
     private String studioName;
     private List<Film> films;
 
+    /**
+     * This will construct a Film Studio object with a given name and create an empty list of films
+     * @param studioName The name of the film studio given by the user
+     */
    public FilmStudio(String studioName) {
        this.studioName = studioName;
        this.films = new ArrayList<>();
    }
 
+    /**
+     * Used to get the name of the film studio and return it to the user
+     * @return The film studio name of the film studio object
+     */
    public String getStudioName() {
        return studioName;
    }
 
-
+    /**
+     * Will allow the user to add a film to the film array in the film studio object
+     * @param film Is a film object created using film class
+     */
    public void addFilm(Film film) {
        films.add(film);
    }
 
-    public Film getLongestFilm() {
+   public Film getLongestFilm() {
        Film longestFilm = null;
        int maxLength = 0;
        for (Film film : films) {
@@ -29,9 +43,14 @@ public class FilmStudio  {
            }
        }
        return longestFilm;
-    }
+   }
 
-    public String averageEarningsByYear(int yearReleased) {
+    /**
+     * Used to output the average earnings of a film studio for a given year
+     * @param yearReleased The year that the user wants to know the average earnings made by the film studio
+     * @return A string naming the year and the average earnings calculated
+     */
+   public String averageEarningsByYear(int yearReleased) {
        int count = 0;
        double total = 0;
        for (Film film : films) {
@@ -47,9 +66,14 @@ public class FilmStudio  {
            return "The total average box office earnings for the year "+ yearReleased + "is £"+ total;
 
        }
-    }
-    
-    public List<Film> EarningLess(double amount) {
+   }
+
+    /**
+     * Checks how many films produced by the film studio earn less than a given amount
+     * @param amount The amount given by the user to check what films made less than that amount in box office earnings
+     * @return A List of films that earned less than the given amount
+     */
+   public List<Film> EarningLess(double amount) {
        List<Film> tempList = new ArrayList<>();
        for (Film film : films) {
            if (film.getBoxOfficeEarnings() < amount) {
@@ -57,17 +81,28 @@ public class FilmStudio  {
            }
        }
        return tempList;
-    }
-
-    public List<Film> getFilms() {
+   }
+    /**
+     * Returns the list of films made by the film studio
+     * @return List of films
+     */
+   public List<Film> getFilms() {
         return films;
-    }
+   }
 
-    public void setStudioName(String studioName) {
+    /**
+     * Allows the user to set the film studio's name
+     * @param studioName The name the user wants to set the film studio to
+     */
+
+   public void setStudioName(String studioName) {
         this.studioName = studioName;
-    }
+   }
 
-
+    /**
+     * Returns a string representation of the film studio object to the user
+     * @return
+     */
     @Override
     public String toString() {
         return "FilmStudio{" +
