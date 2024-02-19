@@ -101,7 +101,7 @@ public class FilmStudio  {
 
     /**
      * Returns a string representation of the film studio object to the user
-     * @return
+     * @return A string representation of the film studio object
      */
     @Override
     public String toString() {
