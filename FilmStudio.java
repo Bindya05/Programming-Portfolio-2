@@ -50,7 +50,7 @@ public class FilmStudio  {
      * @param yearReleased The year that the user wants to know the average earnings made by the film studio
      * @return A string naming the year and the average earnings calculated
      */
-   public String averageEarningsByYear(int yearReleased) {
+   public double averageEarningsByYear(int yearReleased) {
        int count = 0;
        double total = 0;
        for (Film film : films) {
@@ -60,10 +60,10 @@ public class FilmStudio  {
            }
        }
        if (count == 0) {
-           return "There were no films produced this year, so earnings is 0";
+           return 0;
        } else {
            total = total /count;
-           return "The total average box office earnings for the year "+ yearReleased + "is £"+ total;
+           return total;
 
        }
    }
