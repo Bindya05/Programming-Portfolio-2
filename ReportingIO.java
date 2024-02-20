@@ -34,6 +34,22 @@ public class ReportingIO {
         System.out.println("The Film Studio Has Been Added");
     }
 
+    private static void enterFilmData(){
+        System.out.println("Enter film studio name: ");
+        String temp = scanner.nextLine();
+
+    }
+
+
+
+    private static FilmStudio findStudio(String name) {
+        for (FilmStudio studio : reporting.getStudioNames()) {
+            if (studio.getStudioName().equalsIgnoreCase(name)) {
+                return studio;
+            }
+        }
+        return null;
+    }
 
 
 
