@@ -24,5 +24,20 @@ public class ReportingIO {
                     break;
             }
         }
+
+        private static void enterStudioData() {
+            System.out.print("Enter film studio name: ");
+            String name = scanner.nextLine();
+            FilmStudio temp = new FilmStudio(name);
+            reporting.addFilmStudio(temp);
+            System.out.println("The Film Studio Has Been Added");
+        }
+
+
     }
+
+
+
+
+
 }
