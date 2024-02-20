@@ -37,7 +37,18 @@ public class ReportingIO {
     private static void enterFilmData(){
         System.out.println("Enter film studio name: ");
         String temp = scanner.nextLine();
-
+        FilmStudio currentStudio = findStudio(temp);
+        if (currentStudio != null) {
+            System.out.println("Enter film title: ");
+            String title = scanner.nextLine();
+            System.out.println("Enter year of release: ");
+            int year = scanner.nextInt();
+            System.out.println("Enter Length (in minutes): ");
+            int length = scanner.nextInt();
+            System.out.println("Enter Box office Earnings for the film: ");
+            double earnings = scanner.nextDouble();
+            System.out.println("Enter ");
+        }
     }
 
 
