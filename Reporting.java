@@ -8,6 +8,10 @@ public class Reporting {
         this.filmStudioList = new ArrayList<>();
     }
 
+    public void addFilmStudio(FilmStudio filmStudio) {
+        filmStudioList.add(filmStudio);
+    }
+
     public Film longestFilmEver() {
         Film longestFilm = null;
         int longest = 0;
