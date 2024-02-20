@@ -47,6 +47,11 @@ public class Reporting {
         return totalFilms;
     }
 
+    public List<FilmStudio> getStudioNames() {
+        return filmStudioList;
+    }
+
+
 }
 
 
