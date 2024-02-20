@@ -54,7 +54,7 @@ public class ReportingIO {
             currentStudio.addFilm(film);
             System.out.println("Film data was added to the " + currentStudio + "list of films.");
         } else {
-            System.out.println("Film studion was not found.");
+            System.out.println("Film studio was not found.");
         }
     }
 
