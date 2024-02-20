@@ -73,7 +73,7 @@ public class FilmStudio  {
      * @param amount The amount given by the user to check what films made less than that amount in box office earnings
      * @return A List of films that earned less than the given amount
      */
-   public List<Film> EarningLess(double amount) {
+   public List<Film> earningLess(double amount) {
        List<Film> tempList = new ArrayList<>();
        for (Film film : films) {
            if (film.getBoxOfficeEarnings() < amount) {
