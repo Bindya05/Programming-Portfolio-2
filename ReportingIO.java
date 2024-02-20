@@ -1,0 +1,28 @@
+import java.util.Scanner;
+
+public class ReportingIO {
+    // Fields
+    private static Reporting reporting = new Reporting();
+    private static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        boolean exit = false;
+        while (!exit) {
+            System.out.println("Menu:");
+            System.out.println("1. Enter Film Studio Data");
+            System.out.println("2. Enter Film Data");
+            System.out.println("3. Display the list of all film studios");
+            System.out.println("4. List all films made by a film studio");
+            System.out.println("5. Provide Reporting Statistics");
+            System.out.println("6. Exit");
+            System.out.println("Enter the number of your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    break;
+            }
+        }
+    }
+}
