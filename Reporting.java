@@ -1,10 +1,11 @@
+import java.util.List;
 import java.util.ArrayList;
 
 public class Reporting {
     private List<FilmStudio> filmStudioList;
 
     public Reporting() {
-        filmStudioList = new ArrayList<>();
+        this.filmStudioList = new ArrayList<>();
     }
 
     public Film longestFilmEver() {
@@ -31,6 +32,15 @@ public class Reporting {
             }
         }
         return highest;
+    }
+
+    public ArrayList<Film> totalEarningLess(double amount) {
+        ArrayList<Film> totalFilms = new ArrayList<>();
+        for (FilmStudio studio : filmStudioList) {
+            ArrayList<Film> currentStudioFilms = (ArrayList<Film>) studio.earningLess(amount);
+            totalFilms.addAll(currentStudioFilms);
+        }
+        return totalFilms;
     }
 
 }
