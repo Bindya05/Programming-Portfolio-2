@@ -23,6 +23,7 @@ public class Film {
         this.boxOfficeEarnings = boxOfficeEarnings;
         this.genre = genre;
         this.yearReleased = yearReleased;
+        setGenre(genre);
     }
 
     /**
@@ -94,7 +95,15 @@ public class Film {
      * @param genre The genre of the film (e.g. Action, Comedy)
      */
     public void setGenre(String genre) {
-        this.genre = genre;
+        if (validGenre(genre)) {
+            this.genre = genre;
+        } else {
+            throw new IllegalArgumentException("The genre must be either comedy, horror or action");
+        }
+    }
+
+    private boolean validGenre(String genre) {
+        return genre.equalsIgnoreCase("comedy") || genre.equalsIgnoreCase("horror") || genre.equalsIgnoreCase("action");
     }
 
     /**
