@@ -21,7 +21,6 @@ public class Film {
         this.title = title;
         this.length = length;
         this.boxOfficeEarnings = boxOfficeEarnings;
-        this.genre = genre;
         this.yearReleased = yearReleased;
         setGenre(genre);
     }
