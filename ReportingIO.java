@@ -58,6 +58,12 @@ public class ReportingIO {
         }
     }
 
+    private static void allFilmStudios() {
+        for (FilmStudio studio : reporting.getStudioNames()) {
+            System.out.println(studio.getStudioName());
+        }
+    }
+
 
 
     private static FilmStudio findStudio(String name) {
