@@ -88,18 +88,20 @@ public class ReportingIO {
             System.out.println("The Film Studio with the highest box office earnings in the year "+ year +"was : " +
                     highestEarningStudio);
         }
-        Film longestFilm =
-
-
-
-
-        Film longetsFilm = reporting.longestFilmEver();
-
+        Film longestFilm = reporting.longestFilmEver();
+        if (longestFilm != null) {
+            System.out.println("The longest film ever made is: "+ longestFilm);
+        } else {
+            System.out.println("N/A");
+        }
+        System.out.println("This will display films earning less a given amount. Enter the amount: ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.println("Here are the films that earn less than "+ amount +":");
+        for (Film film : reporting.totalEarningLess(amount)) {
+            System.out.println(film.getTitle()+" - £"+ film.getBoxOfficeEarnings());
+        }
     }
-
-
-
-
 
     private static FilmStudio findStudio(String name) {
         for (FilmStudio studio : reporting.getStudioNames()) {
