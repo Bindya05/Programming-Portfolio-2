@@ -64,6 +64,41 @@ public class ReportingIO {
         }
     }
 
+    private static void filmsByFilmStudio(){
+        System.out.println("Enter name of the film studio: ");
+        String temp = scanner.nextLine();
+        FilmStudio currentStudio = findStudio(temp);
+        if (currentStudio != null) {
+            System.out.println("List of films by"+ currentStudio+ ":");
+            for (Film film : currentStudio.getFilms()) {
+                System.out.println(film.getTitle());
+            }
+        } else {
+            System.out.println("Film Studio given was not found.");
+        }
+    }
+
+    private static void reportingStatistics() {
+        System.out.println("Enter the year you want to find the average box office earnings for: ");
+        int year = scanner.nextInt();
+        FilmStudio highestEarningStudio = reporting.highestEarningStudio(year);
+        if (highestEarningStudio != null) {
+            System.out.println("N/A");
+        } else {
+            System.out.println("The Film Studio with the highest box office earnings in the year "+ year +"was : " +
+                    highestEarningStudio);
+        }
+        Film longestFilm =
+
+
+
+
+        Film longetsFilm = reporting.longestFilmEver();
+
+    }
+
+
+
 
 
     private static FilmStudio findStudio(String name) {
