@@ -24,7 +24,8 @@ public class Film {
      */
     public Film(String title, int length, double boxOfficeEarnings, String genre, int yearReleased) {
         // Sets all the fields provided to the film object
-        this.title = title;
+        // Runs a separate method, this validates that the string isn't empty
+        setTitle(title);
         // Runs a separate method, this validates that the length > 0
         setLength(length);
         // Runs a separate method, this checks the value entered is positive
@@ -84,17 +85,48 @@ public class Film {
     }
 
     /**
+     * Allows the user to set the title of the film object
+     * @param title The title of the film object
+     */
+    public void setTitle(String title) {
+        // Create a variable so that the next while will end when the title length is valid
+        boolean valid = false;
+        // Loops till valid option is given
+        while (!valid) {
+            // Checks if title string is empty
+            if (!(title).isEmpty()) {
+                // If not it sets the title to the one provided
+                this.title = title;
+                // Exits the loop
+                valid = true;
+            } else {
+                // If it is empty it tells the user it is an invalid option and lets them enter it again
+                System.out.println("Invalid option the title cant be empty");
+                System.out.println("Enter the title of the film: ");
+                length = scanner.nextInt();
+            }
+        }
+    }
+
+
+
+    /**
      * Allows the user to set the length in minutes of the film object
      * @param length The length of the film object in minutes
      */
     public void setLength(int length) {
         // Create a variable so that the next while will end when the length is valid
         boolean valid = false;
+        // Loops till valid option is given
         while (!valid) {
+            // Checks if length is greater than 0
             if (length > 0 ) {
+                // If so then it set the length to the length provided
                 this.length = length;
+                // Exits the loop
                 valid = true;
             } else {
+                // If not tells the user it is an invalid option and lets them enter it again
                 System.out.println("Invalid option must positive");
                 System.out.println("Enter the length in minutes: ");
                 length = scanner.nextInt();
@@ -107,14 +139,16 @@ public class Film {
      * @param boxOfficeEarnings The box office earnings of the film
      */
     public void setBoxOfficeEarnings(double boxOfficeEarnings) {
-        // Create a variable so that the next while will end when the length is valid
+        // Create a variable so that the next while will end when the box office earning is valid
         boolean valid = false;
+        // Loops till valid option is given
         while (!valid) {
-            // This is the year the first film was created
             if (boxOfficeEarnings >= 0) {
+                // If so then it set the box office earnings to the one provided
                 this.boxOfficeEarnings = boxOfficeEarnings;
                 valid = true;
             } else {
+                // If not it tells the user it is an invalid option and lets them enter it again
                 System.out.println("Invalid option must be a positive integer.");
                 System.out.println("Enter the box office earnings of the film: ");
                 boxOfficeEarnings = scanner.nextDouble();
@@ -165,14 +199,16 @@ public class Film {
      * @param yearReleased Is the year that the movie was released
      */
     public void setYearReleased(int yearReleased) {
-        // Create a variable so that the next while will end when the length is valid
+        // Create a variable so that the next while will end when the year is valid
         boolean valid = false;
         while (!valid) {
-            // This is the year the first film was created
+            // Checks if the year provided is valid (greater than 1888 because that's when the first fil was created)
             if (yearReleased >= 1888) {
+                // If so then it set the year to the year provided
                 this.yearReleased = yearReleased;
                 valid = true;
             } else {
+                // If not it tells the user it is an invalid option and lets them enter it again
                 System.out.println("Invalid option over the year 1888, this was when the first ever film was made.");
                 System.out.println("Enter the year the film was made: ");
                 yearReleased = scanner.nextInt();
