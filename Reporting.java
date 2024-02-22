@@ -62,15 +62,22 @@ public class Reporting {
      * @return The highest earning studio on average for the year given
      */
     public FilmStudio highestEarningStudio(int year) {
+        // Create an empty variable which will store a film studio, null encase there are none in the list
         FilmStudio highest = null;
+        // A variable used to compare the earnings of the studios
         double max = 0;
+        // A for loop that will loop through all studios in the filmStudioList
         for (FilmStudio studio : filmStudioList) {
+            // Gets the average earnings of the studio and stores it
             double current = studio.averageEarningsByYear(year);
+            // An if statement to check if it is the largest so far
             if (current > max) {
+                // If so makes it the highest earning studio and changes the max to compare in the next loop
                 max = current;
                 highest = studio;
             }
         }
+        // Returns the highest earning studio or null if there is no studios in the list
         return highest;
     }
 
