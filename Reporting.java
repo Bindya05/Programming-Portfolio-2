@@ -1,3 +1,5 @@
+
+// Imports Array and Lists so that we can store the film studios
 import java.util.List;
 import java.util.ArrayList;
 
@@ -14,6 +16,7 @@ public class Reporting {
      * This is the constructor method for the reporting class, it creates an array where the film studios are stored in
      */
     public Reporting() {
+        // Creates an empty array to store the Film studios in
         this.filmStudioList = new ArrayList<>();
     }
 
@@ -22,6 +25,7 @@ public class Reporting {
      * @param filmStudio Is the film studio object that we want to add to the array
      */
     public void addFilmStudio(FilmStudio filmStudio) {
+        // Adds the film studio object to the filmStudioList array
         filmStudioList.add(filmStudio);
     }
 
@@ -30,15 +34,25 @@ public class Reporting {
      * @return The longest film stored in the Reporting objects Array
      */
     public Film longestFilmEver() {
+        // Creates an empty variable for the longest film, it's empty encase there is no films
         Film longestFilm = null;
+        // Creates a time to compare the films to starts at 0
         int longest = 0;
+        // Create for loop that checks every studio in the array
         for (FilmStudio studio : filmStudioList) {
+            // Gets the longest film from that studio
             Film currentLongest = studio.getLongestFilm();
+            /*
+            If there is no film it will keep it null, and if the length is shorter it will not change the longest film
+            stored in the variable longest
+             */
             if (currentLongest != null && currentLongest.getLength() > longest) {
+                // If it is longer it will change the longest film to the current film
                 longest = currentLongest.getLength();
                 longestFilm = currentLongest;
             }
         }
+        // Return the longest film
         return longestFilm;
     }
 
@@ -67,11 +81,16 @@ public class Reporting {
      * @return Films that made less than the amount given by the user
      */
     public ArrayList<Film> totalEarningLess(double amount) {
+        // Creates a new array
         ArrayList<Film> totalFilms = new ArrayList<>();
+        // Create a for loop to loop through the studio
         for (FilmStudio studio : filmStudioList) {
+            // Get all films from the current studio that earn less than the given amount
             ArrayList<Film> currentStudioFilms = (ArrayList<Film>) studio.earningLess(amount);
+            // Adds all the films tha meets the requirement to the totalFilms array
             totalFilms.addAll(currentStudioFilms);
         }
+        // Retutns all the films under the given amount to the user in the form of an array
         return totalFilms;
     }
 
@@ -80,6 +99,7 @@ public class Reporting {
      * @return A list of film studios
      */
     public List<FilmStudio> getStudioNames() {
+        // Returns all the film studios in the Reporting object to the user as an array
         return filmStudioList;
     }
 
