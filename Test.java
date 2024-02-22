@@ -4,6 +4,7 @@
 public class Test {
     public static void main(String[] args) {
         testFilmClass();
+        testFilmStudioClass();
     }
 
     private static void testFilmClass() {
@@ -29,12 +30,40 @@ public class Test {
     private static void testFilmStudioClass() {
         System.out.println("\nTesting for the Film Class");
         FilmStudio studio = new FilmStudio("Flat33 Pictures");
+        // Creating valid studio and test films
         Film film = new Film("The Demise of Danny",120,1000000,"comedy",
                 2023);
         Film film1 = new Film("The Rusty's Shot",5,1500000,"horror",
                 2023);
-        Film film2 = new Film("The Frenchy's",365,5,"comedy",
-                2003);
+        Film film2 = new Film("The Frenchy's",365,1250000,"comedy",
+                2023);
+        // Gets back the empty film array of new studio
+        System.out.println(studio.getFilms());
+        // Add first film to the studio
+        studio.addFilm(film);
+        System.out.println(studio.getFilms());
+        // Add second test film
+        studio.addFilm(film1);
+        System.out.println(studio.getFilms());
+        // Add last test film
+        studio.addFilm(film2);
+        // Get Studio names
+        System.out.println(studio.getStudioName());
+        // Get the longest film the studio makes, should be "The Frenchy's"
+        System.out.println("Longest Film: "+ studio.getLongestFilm().getTitle());
+        // This will find the average box office earnings of the studio for a year, the result should be 1250000
+        System.out.println("The average earning for 2023: "+ studio.averageEarningsByYear(2023));
+        /*
+         Two Tests for less than amount:
+         1. Will test below 1500000 and should give the films "The Demise of Danny" and "The Frenchies"
+         2. Will test below 1250000 and should give just "The Demise of Danny"
+         */
+        System.out.println("The films that made less than 1500000 are: "+studio.earningLess(1500000));
+        System.out.println("The films that made less than 1500000 are: "+studio.earningLess(1250000));
+        // toString for Film Studio
+        System.out.println(studio);
+        // Test for invalid studio name
+        FilmStudio studio1 =  new FilmStudio("");
     }
 
 }
