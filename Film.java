@@ -25,10 +25,16 @@ public class Film {
     public Film(String title, int length, double boxOfficeEarnings, String genre, int yearReleased) {
         // Sets all the fields provided to the film object
         this.title = title;
-        this.length = length;
-        this.boxOfficeEarnings = boxOfficeEarnings;
-        this.yearReleased = yearReleased;
-        // Runs a separate function, this is to validate the options provide for genre
+        // Runs a separate method, this validates that the length > 0
+        setLength(length);
+        // Runs a separate method, this checks the value entered is positive
+        setBoxOfficeEarnings(boxOfficeEarnings);
+        /*
+        Runs a separate method, this is to check the film was made after 1888 which was when the first
+        film ever made was
+         */
+        setYearReleased(yearReleased);
+        // Runs a separate method, this is to validate the options provide for genre
         setGenre(genre);
     }
 
@@ -78,19 +84,22 @@ public class Film {
     }
 
     /**
-     * Allows the user to set the title of the film object
-     * @param title The title of the film object
-     */
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    /**
      * Allows the user to set the length in minutes of the film object
      * @param length The length of the film object in minutes
      */
     public void setLength(int length) {
-        this.length = length;
+        // Create a variable so that the next while will end when the length is valid
+        boolean valid = false;
+        while (!valid) {
+            if (length > 0 ) {
+                this.length = length;
+                valid = true;
+            } else {
+                System.out.println("Invalid option must positive");
+                System.out.println("Enter the length in minutes: ");
+                length = scanner.nextInt();
+            }
+        }
     }
 
     /**
@@ -98,7 +107,23 @@ public class Film {
      * @param boxOfficeEarnings The box office earnings of the film
      */
     public void setBoxOfficeEarnings(double boxOfficeEarnings) {
-        this.boxOfficeEarnings = boxOfficeEarnings;
+        // Create a variable so that the next while will end when the length is valid
+        boolean valid = false;
+        while (!valid) {
+            // This is the year the first film was created
+            if (boxOfficeEarnings >= 0) {
+                this.boxOfficeEarnings = boxOfficeEarnings;
+                valid = true;
+            } else {
+                System.out.println("Invalid option must be a positive integer.");
+                System.out.println("Enter the box office earnings of the film: ");
+                boxOfficeEarnings = scanner.nextDouble();
+            }
+        }
+
+
+
+
     }
 
     /**
@@ -140,7 +165,20 @@ public class Film {
      * @param yearReleased Is the year that the movie was released
      */
     public void setYearReleased(int yearReleased) {
-        this.yearReleased = yearReleased;
+        // Create a variable so that the next while will end when the length is valid
+        boolean valid = false;
+        while (!valid) {
+            // This is the year the first film was created
+            if (yearReleased >= 1888) {
+                this.yearReleased = yearReleased;
+                valid = true;
+            } else {
+                System.out.println("Invalid option over the year 1888, this was when the first ever film was made.");
+                System.out.println("Enter the year the film was made: ");
+                yearReleased = scanner.nextInt();
+            }
+        }
+
     }
 
     /**
