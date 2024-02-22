@@ -22,6 +22,16 @@ public class ReportingIO {
             switch (choice) {
                 case 1:
                     enterStudioData();
+                case 2:
+                    enterFilmData();
+                case 3:
+                    allFilmStudios();
+                case 4:
+                    filmsByFilmStudio();
+                case 5:
+                    reportingStatistics();
+                case 6:
+                    exit = true;
             }
         }
     }
