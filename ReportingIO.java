@@ -22,16 +22,25 @@ public class ReportingIO {
             switch (choice) {
                 case 1:
                     enterStudioData();
+                    break;
                 case 2:
                     enterFilmData();
+                    break;
                 case 3:
                     allFilmStudios();
+                    break;
                 case 4:
                     filmsByFilmStudio();
+                    break;
                 case 5:
                     reportingStatistics();
+                    break;
                 case 6:
                     exit = true;
+                    break;
+                default:
+                    System.out.println("Invalid option");
+                    break;
             }
         }
     }
