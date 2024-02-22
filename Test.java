@@ -26,6 +26,15 @@ public class Test {
         System.out.println(film);
     }
 
-
+    private static void testFilmStudioClass() {
+        System.out.println("\nTesting for the Film Class");
+        FilmStudio studio = new FilmStudio("Flat33 Pictures");
+        Film film = new Film("The Demise of Danny",120,1000000,"comedy",
+                2023);
+        Film film1 = new Film("The Rusty's Shot",5,1500000,"horror",
+                2023);
+        Film film2 = new Film("The Frenchy's",365,5,"comedy",
+                2003);
+    }
 
 }
