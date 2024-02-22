@@ -110,7 +110,16 @@ public class Reporting {
         return filmStudioList;
     }
 
-
+    /**
+     * Returns a string representation of the reporting object to the user
+     * @return A string representation of the reporting object
+     */
+    @Override
+    public String toString() {
+        return "Reporting{" +
+                "filmStudioList=" + filmStudioList +
+                '}';
+    }
 }
 
 
