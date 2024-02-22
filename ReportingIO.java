@@ -104,7 +104,7 @@ public class ReportingIO {
         if (highestEarningStudio != null) {
             System.out.println("N/A");
         } else {
-            System.out.println("The Film Studio with the highest box office earnings in the year "+ year +"was : " +
+            System.out.println("The Film Studio with the highest box office earnings in the year "+ year +" was: " +
                     highestEarningStudio);
         }
         Film longestFilm = reporting.longestFilmEver();
