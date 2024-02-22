@@ -98,7 +98,7 @@ public class ReportingIO {
     }
 
     private static void reportingStatistics() {
-        System.out.println("Enter the year you want to find the average box office earnings for: ");
+        System.out.println("Enter the year you want to find the highest grossing film studio for: ");
         int year = scanner.nextInt();
         FilmStudio highestEarningStudio = reporting.highestEarningStudio(year);
         if (highestEarningStudio != null) {
