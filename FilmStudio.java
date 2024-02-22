@@ -1,6 +1,7 @@
 // Imports Arrays and Lists in order to store films in the film studio objects
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * Represents a film studio that produces films
@@ -9,6 +10,7 @@ public class FilmStudio  {
     // Fields
     private String studioName;
     private List<Film> films;
+    private Scanner scanner;
 
     /**
      * This will construct a Film Studio object with a given name and create an empty list of films
@@ -104,7 +106,23 @@ public class FilmStudio  {
      */
 
    public void setStudioName(String studioName) {
-        this.studioName = studioName;
+       // Create a variable so that the next while will end when the title length is valid
+       boolean valid = false;
+       // Loops till valid option is given
+       while (!valid) {
+           // Checks if title string is empty
+           if (!(studioName).isEmpty()) {
+               // If not it sets the title to the one provided
+               this.studioName = studioName;
+               // Exits the loop
+               valid = true;
+           } else {
+               // If it is empty it tells the user it is an invalid option and lets them enter it again
+               System.out.println("Invalid option the title cant be empty");
+               System.out.println("Enter the title of the film: ");
+               studioName = scanner.nextLine();
+           }
+       }
    }
 
     /**
