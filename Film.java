@@ -1,9 +1,11 @@
+// Import scanner which will be used to take user inputs
 import java.util.Scanner;
 
 /**
  * A Class Used to Represent a Film
  */
 public class Film {
+    //Fields
     private String title;
     private int length;
     private double boxOfficeEarnings;
@@ -21,10 +23,12 @@ public class Film {
      * @param yearReleased The year the film was released
      */
     public Film(String title, int length, double boxOfficeEarnings, String genre, int yearReleased) {
+        // Sets all the fields provided to the film object
         this.title = title;
         this.length = length;
         this.boxOfficeEarnings = boxOfficeEarnings;
         this.yearReleased = yearReleased;
+        // Runs a separate function, this is to validate the options provide for genre
         setGenre(genre);
     }
 
@@ -33,6 +37,7 @@ public class Film {
      * @return The title of the film object
      */
     public String getTitle() {
+        // Returns the title of a film object to the user
         return title;
     }
 
@@ -41,6 +46,7 @@ public class Film {
      * @return The length of the film object in minutes
      */
     public int getLength() {
+        // Returns the length in minutes of a film object to the user
         return length;
     }
 
@@ -49,6 +55,7 @@ public class Film {
      * @return The box office earnings of the film object
      */
     public double getBoxOfficeEarnings() {
+        // Returns the box office earnings of a film object to the user
         return boxOfficeEarnings;
     }
 
@@ -57,6 +64,7 @@ public class Film {
      * @return The genre of the film object
      */
     public String getGenre() {
+        // Returns the genre of a film object to the user
         return genre;
     }
 
@@ -65,6 +73,7 @@ public class Film {
      * @return The year released of the film object
      */
     public int getYearReleased() {
+        // Returns the year released of a film object to the user
         return yearReleased;
     }
 
@@ -97,12 +106,17 @@ public class Film {
      * @param genre The genre of the film (e.g. Action, Comedy)
      */
     public void setGenre(String genre) {
+        // Create a variable so that the next while will end when the genre is valid
         boolean valid = false;
+        // Create a while loop to check validity of the fil genre and will not stop till it is valid
         while (valid == false) {
+            // Use another method (validGenre) to check if the genre provided is valid
             valid = validGenre(genre);
             if (valid) {
+                // If valid it sets the genre to the one given
                 this.genre = genre;
             } else {
+                // If invalid it tells the user the valid options and asks them to submit it again
                 System.out.println("Invalid option must be either a comedy, action or horror movie.");
                 System.out.println("Enter a genre: ");
                 genre = scanner.nextLine();
@@ -110,7 +124,13 @@ public class Film {
         }
     }
 
+    /**
+     * This Method checks if the genre provided is a valid genre out of the three options (comedy, action, horror)
+     * @param genre The genre provided by the user
+     * @return Returns a boolean value to indicate if it is a valid genre
+     */
     private boolean validGenre(String genre) {
+        // Returns a boolean value for if the genre provided by the user is valid
         return genre.equalsIgnoreCase("comedy") || genre.equalsIgnoreCase("horror") || genre.equalsIgnoreCase("action");
     }
 
@@ -128,6 +148,7 @@ public class Film {
      */
     @Override
     public String toString() {
+        // Returns the sting form of a film object
         return "Film{" +
                 "title='" + title + '\'' +
                 ", length=" + length +
