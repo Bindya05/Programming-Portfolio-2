@@ -103,7 +103,7 @@ public class Film {
                 // If it is empty it tells the user it is an invalid option and lets them enter it again
                 System.out.println("Invalid option the title cant be empty");
                 System.out.println("Enter the title of the film: ");
-                length = scanner.nextInt();
+                title = scanner.nextLine();
             }
         }
     }
