@@ -18,7 +18,8 @@ public class FilmStudio  {
      */
     // Constructor
    public FilmStudio(String studioName) {
-       this.studioName = studioName;
+       // Runs a separate method, used to validate name length
+       setStudioName(studioName);
        this.films = new ArrayList<>();
    }
 
