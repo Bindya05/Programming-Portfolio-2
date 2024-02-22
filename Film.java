@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 /**
  * A Class Used to Represent a Film
  */
@@ -7,6 +9,7 @@ public class Film {
     private double boxOfficeEarnings;
     private String genre;
     private int yearReleased;
+    private static Scanner scanner = new Scanner(System.in);
 
 
     /**
@@ -94,10 +97,16 @@ public class Film {
      * @param genre The genre of the film (e.g. Action, Comedy)
      */
     public void setGenre(String genre) {
-        if (validGenre(genre)) {
-            this.genre = genre;
-        } else {
-            throw new IllegalArgumentException("The genre must be either comedy, horror or action");
+        boolean valid = false;
+        while (valid == false) {
+            valid = validGenre(genre);
+            if (valid) {
+                this.genre = genre;
+            } else {
+                System.out.println("Invalid option must be either a comedy, action or horror movie.");
+                System.out.println("Enter a genre: ");
+                genre = scanner.nextLine();
+            }
         }
     }
 
