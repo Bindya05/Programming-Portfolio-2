@@ -1,5 +1,11 @@
 import java.util.Scanner;
 
+
+/**
+ * This class is used as an interface for adding to a reporting object, this is done by displaying a menu to the user
+ * taking in an input to pick which options the user wants. Each method taking inputs from the user to allow them to
+ * add to the reporting object
+ */
 public class ReportingIO {
     // Fields
     private static Reporting reporting = new Reporting();
