@@ -5,6 +5,8 @@ public class Test {
     public static void main(String[] args) {
         testFilmClass();
         testFilmStudioClass();
+        testReportingClass();
+        testReportingIO();
     }
 
     private static void testFilmClass() {
@@ -56,14 +58,48 @@ public class Test {
         /*
          Two Tests for less than amount:
          1. Will test below 1500000 and should give the films "The Demise of Danny" and "The Frenchies"
-         2. Will test below 1250000 and should give just "The Demise of Danny"
+         2. Will test below T1250000 and should give just "The Demise of Danny"
          */
         System.out.println("The films that made less than 1500000 are: "+studio.earningLess(1500000));
         System.out.println("The films that made less than 1500000 are: "+studio.earningLess(1250000));
         // toString for Film Studio
         System.out.println(studio);
-        // Test for invalid studio name
-        FilmStudio studio1 =  new FilmStudio("");
+    }
+
+    private static void testReportingClass() {
+        System.out.println("\nTesting for the Reporting Class");
+        FilmStudio studio = new FilmStudio("Flat33 Pictures");
+        FilmStudio studio1 = new FilmStudio("Girl Queen Studio's");
+        // Creating valid studio and test films
+        Film film = new Film("The Demise of Danny",120,1000000,"comedy",
+                2023);
+        Film film1 = new Film("The Rusty's Shot",5,1500000,"horror",
+                2023);
+        Film film2 = new Film("The Frenchy's",365,1250000,"comedy",
+                2023);
+        studio.addFilm(film);
+        studio.addFilm(film2);
+        studio1.addFilm(film1);
+        // Create new reporting object
+        Reporting reporting = new Reporting();
+        // Print an empty film studio list
+        System.out.println(reporting.getStudioNames());
+        // Add the first studio
+        reporting.addFilmStudio(studio);
+        System.out.println(reporting.getStudioNames());
+        // Add the second studio
+        reporting.addFilmStudio(studio1);
+        System.out.println(reporting.getStudioNames());
+        // Get the highest earning studio, the result should be "Girl Queen Studio's"
+        System.out.println("The highest earning studio in 2023: "+ reporting.highestEarningStudio(2023).getStudioName());
+        // Get the longest film ever made, should be "The Frenchies"
+        System.out.println("The longest film ever: "+ reporting.longestFilmEver().getTitle());
+    }
+
+    private static void testReportingIO() {
+       System.out.println("\nTesting for the ReportingIO Class");
+       System.out.println("Run ReportingIO Class");
+       // Since it deals with input output it must be tested manually
     }
 
 }
