@@ -131,7 +131,8 @@ public class Film {
      */
     private boolean validGenre(String genre) {
         // Returns a boolean value for if the genre provided by the user is valid
-        return genre.equalsIgnoreCase("comedy") || genre.equalsIgnoreCase("horror") || genre.equalsIgnoreCase("action");
+        return genre.equalsIgnoreCase("comedy") || genre.equalsIgnoreCase("horror") ||
+                genre.equalsIgnoreCase("action");
     }
 
     /**

@@ -1,3 +1,4 @@
+// Imports Arrays and Lists in order to store films in the film studio objects
 import java.util.ArrayList;
 import java.util.List;
 
@@ -5,6 +6,7 @@ import java.util.List;
  * Represents a film studio that produces films
  */
 public class FilmStudio  {
+    // Fields
     private String studioName;
     private List<Film> films;
 
@@ -12,6 +14,7 @@ public class FilmStudio  {
      * This will construct a Film Studio object with a given name and create an empty list of films
      * @param studioName The name of the film studio given by the user
      */
+    // Constructor
    public FilmStudio(String studioName) {
        this.studioName = studioName;
        this.films = new ArrayList<>();
@@ -22,6 +25,7 @@ public class FilmStudio  {
      * @return The film studio name of the film studio object
      */
    public String getStudioName() {
+       // Returns the film studio objects name to the user or function
        return studioName;
    }
 
@@ -30,12 +34,16 @@ public class FilmStudio  {
      * @param film Is a film object created using film class
      */
    public void addFilm(Film film) {
+       // Add the film provided through the parameters to the films array
        films.add(film);
    }
 
    public Film getLongestFilm() {
+       // Creates a null variable for the longest film encase there are no films in  the FilmStudio object
        Film longestFilm = null;
+       // Makes the longest length 0 to start with encase there are no films and to compare to other films
        int maxLength = 0;
+       // Create for loop to cycle through all the films in the list
        for (Film film : films) {
            if (film.getLength() > maxLength) {
                maxLength = film.getLength();
